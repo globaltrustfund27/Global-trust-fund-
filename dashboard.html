@@ -3,16 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Live Terminal | Global Trust Fund</title>
+  <title>Dashboard | Global Trust Fund</title>
 
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-    body { background: #050d1a; color: #FFFFFF; min-height: 100vh; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
 
-    /* LIVE MARKET TICKER HEADER */
+    body {
+      background: #050d1a;
+      color: #fff;
+      min-height: 100vh;
+    }
+
     .terminal-ticker {
       background: #030812;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      border-bottom: 1px solid rgba(212,175,55,.15);
       padding: 7px 20px;
       font-size: 12px;
       color: #94a3b8;
@@ -22,31 +31,98 @@
       white-space: nowrap;
       overflow-x: auto;
     }
-    .ticker-group { display: flex; gap: 25px; }
-    .ticker-item span { color: #2ecc71; font-weight: bold; margin-left: 4px; }
-    .ticker-item span.neg { color: #e74c3c; }
-    .live-indicator { display: inline-flex; align-items: center; gap: 6px; color: #2ecc71; font-weight: bold; }
-    .live-dot { width: 8px; height: 8px; background: #2ecc71; border-radius: 50%; box-shadow: 0 0 8px #2ecc71; animation: pulse 1.5s infinite; }
-    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
 
-    /* MAIN NAV */
-    header { background: #09182e; border-bottom: 1px solid #1e3557; padding: 16px 25px; display: flex; justify-content: space-between; align-items: center; }
-    .logo { color: #D4AF37; font-size: 20px; font-weight: bold; letter-spacing: 0.5px; }
-    .nav-actions { display: flex; gap: 12px; align-items: center; }
-    .home-link, .logout { color: #FFFFFF; background: transparent; border: 1px solid #D4AF37; border-radius: 6px; padding: 8px 14px; cursor: pointer; font-weight: bold; text-decoration: none; font-size: 13px; transition: 0.2s; }
-    .home-link:hover, .logout:hover { background: #D4AF37; color: #050d1a; }
+    .ticker-group {
+      display: flex;
+      gap: 25px;
+    }
 
-    .container { max-width: 1200px; margin: auto; padding: 30px 20px; }
+    .ticker-item span {
+      color: #2ecc71;
+      font-weight: bold;
+    }
 
-    .welcome-row { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 25px; flex-wrap: wrap; gap: 15px; }
-    .welcome-row h1 { font-size: 26px; margin-bottom: 6px; }
-    .welcome-row p { color: #94a3b8; font-size: 14px; }
-    .verified-badge { background: rgba(46, 204, 113, 0.12); color: #2ecc71; border: 1px solid #2ecc71; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; display: inline-flex; align-items: center; gap: 5px; }
+    .live-indicator {
+      color: #2ecc71;
+      font-weight: bold;
+    }
 
-    /* PORTFOLIO HERO BANNER */
+    header {
+      background: #09182e;
+      border-bottom: 1px solid #1e3557;
+      padding: 16px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #D4AF37;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .home-link, .logout {
+      color: white;
+      background: transparent;
+      border: 1px solid #D4AF37;
+      border-radius: 6px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    .home-link:hover, .logout:hover {
+      background: #D4AF37;
+      color: #050d1a;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 30px 20px;
+    }
+
+    .welcome-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .welcome-row h1 {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .welcome-row p {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .verified-badge {
+      background: rgba(46,204,113,.12);
+      color: #2ecc71;
+      border: 1px solid #2ecc71;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
     .portfolio-terminal {
-      background: linear-gradient(135deg, #09182e, #0d2346);
-      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: linear-gradient(135deg,#09182e,#0d2346);
+      border: 1px solid rgba(212,175,55,.4);
       border-radius: 14px;
       padding: 30px;
       margin-bottom: 25px;
@@ -55,28 +131,90 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      box-shadow: 0 10px 30px rgba(0,0,0,.4);
     }
-    .portfolio-label { color: #94a3b8; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
-    .portfolio-balance { color: #D4AF37; font-size: 42px; font-weight: bold; margin: 6px 0; letter-spacing: -1px; }
-    .portfolio-meta { color: #94a3b8; font-size: 14px; display: flex; gap: 15px; }
-    .portfolio-meta strong { color: #ffffff; }
 
-    .terminal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-terminal { background: #D4AF37; color: #050d1a; border: none; border-radius: 8px; padding: 12px 22px; font-weight: bold; cursor: pointer; font-size: 14px; transition: 0.2s; display: inline-flex; align-items: center; gap: 8px; }
-    .btn-terminal:hover { background: #f0cf62; transform: translateY(-2px); }
-    .btn-terminal-outline { background: transparent; color: #D4AF37; border: 1px solid #D4AF37; }
-    .btn-terminal-outline:hover { background: #D4AF37; color: #050d1a; }
+    .portfolio-label {
+      color: #94a3b8;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
 
-    /* GRID METRICS */
-    .metrics-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 25px; }
-    .metric-card { background: #09182e; border: 1px solid #1e3557; border-radius: 12px; padding: 20px; transition: 0.2s; }
-    .metric-card:hover { border-color: rgba(212, 175, 55, 0.3); }
-    .metric-card h3 { color: #94a3b8; font-size: 12px; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .metric-card .val { font-size: 22px; font-weight: bold; color: #FFF; }
-    .metric-card .sub { font-size: 12px; color: #2ecc71; margin-top: 6px; display: flex; align-items: center; gap: 4px; }
+    .portfolio-balance {
+      color: #D4AF37;
+      font-size: 42px;
+      font-weight: bold;
+      margin: 6px 0;
+    }
 
-    /* SUPPORT CHAT WIDGET BOX (Replaced Cycle) */
+    .portfolio-meta {
+      color: #94a3b8;
+      font-size: 14px;
+      display: flex;
+      gap: 15px;
+    }
+
+    .portfolio-meta strong {
+      color: white;
+    }
+
+    .terminal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-terminal {
+      background: #D4AF37;
+      color: #050d1a;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 22px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-terminal-outline {
+      background: transparent;
+      color: #D4AF37;
+      border: 1px solid #D4AF37;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .metric-card {
+      background: #09182e;
+      border: 1px solid #1e3557;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .metric-card h3 {
+      color: #94a3b8;
+      font-size: 12px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .metric-card .val {
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .metric-card .sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 6px;
+    }
+
     .support-box {
       background: #09182e;
       border: 1px solid #1e3557;
@@ -89,25 +227,35 @@
       flex-wrap: wrap;
       gap: 20px;
     }
+
     .support-left {
       display: flex;
       align-items: center;
       gap: 16px;
     }
+
     .support-icon-wrap {
       width: 50px;
       height: 50px;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(212,175,55,.12);
+      border: 1px solid rgba(212,175,55,.3);
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #D4AF37;
       font-size: 24px;
     }
-    .support-info h3 { font-size: 16px; margin-bottom: 4px; }
-    .support-info p { color: #94a3b8; font-size: 13px; }
+
+    .support-info h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .support-info p {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+
     .btn-chat {
       background: #D4AF37;
       color: #050d1a;
@@ -116,68 +264,110 @@
       padding: 11px 20px;
       font-weight: bold;
       cursor: pointer;
-      font-size: 13px;
-      display: inline-flex;
+    }
+
+    .section-box {
+      background: #09182e;
+      border: 1px solid #1e3557;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .section-toolbar {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      transition: 0.2s;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    .btn-chat:hover { background: #f0cf62; transform: translateY(-2px); }
 
-    /* TRANSACTIONS TABLE SECTION */
-    .section-box { background: #09182e; border: 1px solid #1e3557; border-radius: 12px; padding: 24px; }
-    .section-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 10px; }
-    .section-toolbar h2 { font-size: 18px; }
-    .search-input { padding: 9px 14px; background: #050d1a; border: 1px solid #1e3557; border-radius: 6px; color: #FFF; font-size: 13px; width: 240px; outline: none; transition: 0.2s; }
-    .search-input:focus { border-color: #D4AF37; }
-
-    .table-responsive { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 550px; }
-    th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid #1e3557; font-size: 13px; }
-    th { color: #D4AF37; font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: 0.5px; }
-    td { color: #cbd5e1; }
-    .table-msg { color: #94a3b8; padding: 20px 0; text-align: center; }
-
-    /* MODAL WINDOWS */
-    .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(3, 8, 18, 0.8); z-index: 2000; justify-content: center; align-items: center; padding: 15px; backdrop-filter: blur(5px); }
-    .modal-card { background: #09182e; border: 1px solid #D4AF37; border-radius: 14px; width: 100%; max-width: 440px; padding: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.6); }
-    .modal-card h2 { color: #D4AF37; margin-bottom: 6px; font-size: 20px; }
-    .modal-card p { color: #94a3b8; font-size: 13px; margin-bottom: 20px; }
-    .form-field { margin-bottom: 16px; }
-    .form-field label { display: block; color: #94a3b8; font-size: 12px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
-    .form-field select, .form-field input { width: 100%; padding: 12px; background: #050d1a; color: #FFF; border: 1px solid #1e3557; border-radius: 7px; outline: none; font-size: 14px; }
-    .form-field select:focus, .form-field input:focus { border-color: #D4AF37; }
-    .modal-buttons { display: flex; gap: 10px; margin-top: 22px; }
-    .btn-submit { flex: 1; background: #D4AF37; color: #050d1a; border: none; padding: 12px; font-weight: bold; border-radius: 7px; cursor: pointer; font-size: 14px; }
-    .btn-cancel { flex: 1; background: transparent; color: #94a3b8; border: 1px solid #1e3557; padding: 12px; font-weight: bold; border-radius: 7px; cursor: pointer; font-size: 14px; }
-
-    @media (max-width: 900px) {
-      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+    .search-input {
+      padding: 9px 14px;
+      background: #050d1a;
+      border: 1px solid #1e3557;
+      border-radius: 6px;
+      color: white;
+      font-size: 13px;
+      width: 240px;
     }
-    @media (max-width: 550px) {
-      .metrics-grid { grid-template-columns: 1fr; }
+
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 550px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px 12px;
+      border-bottom: 1px solid #1e3557;
+      font-size: 13px;
+    }
+
+    th {
+      color: #D4AF37;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+
+    td {
+      color: #cbd5e1;
+    }
+
+    .table-msg {
+      color: #94a3b8;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    .demo-notice {
+      color: #f0cf62;
+      background: rgba(212,175,55,.08);
+      border: 1px solid rgba(212,175,55,.3);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 20px;
+    }
+
+    @media(max-width:900px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2,1fr);
+      }
+    }
+
+    @media(max-width:550px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-balance {
+        font-size: 30px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- LIVE MARKET TICKER TAPE -->
   <div class="terminal-ticker">
     <div class="ticker-group">
-      <span>BTC/USD: <strong id="btcTicker">$68,420.50</strong> <span id="btcChange">+3.42%</span></span>
-      <span>ETH/USD: <strong id="ethTicker">$3,510.10</strong> <span id="ethChange">+2.15%</span></span>
-      <span>S&P 500: <strong>5,815.20</strong> <span>+0.85%</span></span>
-      <span>GOLD: <strong>$2,745.80</strong> <span class="neg">-0.12%</span></span>
+      <span>BTC/USD</span>
+      <span>ETH/USD</span>
+      <span>S&P 500</span>
+      <span>GOLD</span>
     </div>
-    <div class="live-indicator">
-      <div class="live-dot"></div> Live Feed Active
-    </div>
+    <div class="live-indicator">● Dashboard</div>
   </div>
 
-  <!-- NAVIGATION -->
   <header>
     <div class="logo">Global Trust Fund</div>
+
     <div class="nav-actions">
       <a href="index.html" class="home-link">Home</a>
       <button class="logout" onclick="logout()">Logout</button>
@@ -188,321 +378,466 @@
 
     <div class="welcome-row">
       <div>
-        <h1>Welcome back, <span id="userName" style="color:#D4AF37;">Loading...</span></h1>
-        <p>Managed Institutional Trust &amp; Portfolio Terminal</p>
+        <h1>
+          Welcome back,
+          <span id="userName" style="color:#D4AF37;">Loading...</span>
+        </h1>
+        <p>Account Dashboard</p>
       </div>
-      <div class="verified-badge">✓ Tier-1 Verified Account</div>
+
+      <div class="verified-badge">Account Dashboard</div>
     </div>
 
-    <!-- PORTFOLIO HERO BANNER -->
+    <div class="demo-notice">
+      Demonstration dashboard. Balances and investment figures must be
+      supported by verified account records. No deposits or withdrawals
+      are processed through this demonstration page.
+    </div>
+
     <div class="portfolio-terminal">
       <div>
-        <div class="portfolio-label">Total Portfolio Balance</div>
-        <div class="portfolio-balance" id="balance">Loading...</div>
+        <div class="portfolio-label">Account Balance</div>
+
+        <div class="portfolio-balance" id="balance">
+          Loading...
+        </div>
+
         <div class="portfolio-meta">
-          <span>Status: <strong id="status" style="color:#2ecc71;">Active</strong></span>
-          <span>Currency: <strong id="currency">USD</strong></span>
+          <span>Status:
+            <strong id="status">Loading...</strong>
+          </span>
+
+          <span>Currency:
+            <strong id="currency">USD</strong>
+          </span>
         </div>
       </div>
+
       <div class="terminal-actions">
-        <button class="btn-terminal" onclick="openDepositModal()">+ Deposit Funds</button>
-        <button class="btn-terminal btn-terminal-outline" onclick="openWithdrawModal()">⚡ Crypto Withdrawal</button>
+        <button class="btn-terminal" onclick="showDemoNotice()">
+          + Deposit Funds
+        </button>
+
+        <button class="btn-terminal btn-terminal-outline"
+                onclick="showDemoNotice()">
+          Crypto Withdrawal
+        </button>
       </div>
     </div>
 
-    <!-- METRICS OVERVIEW GRID -->
     <div class="metrics-grid">
+
       <div class="metric-card">
-        <h3>Active Plan Tier</h3>
+        <h3>Account Plan</h3>
         <div class="val" id="plan">Loading...</div>
-        <div class="sub">✓ Strategy Enforced</div>
+        <div class="sub">Account information</div>
       </div>
+
       <div class="metric-card">
-        <h3>Estimated Yield (APY)</h3>
-        <div class="val" style="color: #2ecc71;">+14.85%</div>
-        <div class="sub">↑ Compounding Daily</div>
+        <h3>Estimated Yield</h3>
+        <div class="val">Not available</div>
+        <div class="sub">No verified yield data</div>
       </div>
+
       <div class="metric-card">
-        <h3>Total Net Dividends</h3>
-        <div class="val" style="color: #D4AF37;">$1,420.00</div>
-        <div class="sub">Auto-Credited to Ledger</div>
+        <h3>Total Dividends</h3>
+        <div class="val">Not available</div>
+        <div class="sub">No verified dividend records</div>
       </div>
+
       <div class="metric-card">
         <h3>Security Status</h3>
-        <div class="val" style="color: #2ecc71;">Protected</div>
-        <div class="sub">256-Bit Ledger Sync</div>
+        <div class="val">Account</div>
+        <div class="sub">Supabase authentication</div>
       </div>
+
     </div>
 
-    <!-- LIVE SUPPORT MESSAGE WIDGET -->
     <div class="support-box">
       <div class="support-left">
         <div class="support-icon-wrap">💬</div>
+
         <div class="support-info">
-          <h3>Need Assistance with Your Portfolio?</h3>
-          <p>Our institutional support team is online 24/7 to help you.</p>
+          <h3>Need Assistance?</h3>
+          <p>Contact customer support.</p>
         </div>
       </div>
+
       <button class="btn-chat" onclick="openLiveChat()">
-        💬 Open Live Chat
+        Open Live Chat
       </button>
     </div>
 
-    <!-- ACTIVITY TABLE -->
     <div class="section-box">
+
       <div class="section-toolbar">
-        <h2>Live Ledger Activity</h2>
-        <input type="text" id="searchTransactions" class="search-input" placeholder="Search transactions..." onkeyup="filterTransactions()">
+        <h2>Account Activity</h2>
+
+        <input
+          type="text"
+          id="searchTransactions"
+          class="search-input"
+          placeholder="Search transactions..."
+          oninput="filterTransactions()"
+        >
       </div>
 
       <div class="table-responsive">
-        <div id="activityMessage" class="table-msg">Synchronizing ledger records...</div>
+
+        <div id="activityMessage" class="table-msg">
+          Loading account activity...
+        </div>
+
         <table id="activityTable" style="display:none;">
+
           <thead>
             <tr>
               <th>Timestamp</th>
               <th>Transaction Type</th>
-              <th>Description Reference</th>
+              <th>Description</th>
               <th>Amount</th>
             </tr>
           </thead>
+
           <tbody id="activityRows"></tbody>
+
         </table>
+
       </div>
     </div>
 
   </main>
 
-  <!-- WITHDRAWAL MODAL -->
-  <div class="modal-overlay" id="withdrawModal">
-    <div class="modal-card">
-      <h2>Crypto Withdrawal Terminal</h2>
-      <p>Transfer balance securely to your external crypto wallet address.</p>
-      <form onsubmit="submitWithdrawal(event)">
-        <div class="form-field">
-          <label>Select Cryptocurrency</label>
-          <select id="cryptoType" required>
-            <option value="USDT">USDT (Tether - TRC20/ERC20)</option>
-            <option value="BTC">Bitcoin (BTC)</option>
-            <option value="ETH">Ethereum (ETH)</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label>Withdrawal Amount</label>
-          <input type="number" id="withdrawAmount" placeholder="0.00" step="0.01" min="1" required>
-        </div>
-        <div class="form-field">
-          <label>Destination Wallet Address</label>
-          <input type="text" id="walletAddress" placeholder="Paste your wallet address" required>
-        </div>
-        <div class="modal-buttons">
-          <button type="submit" class="btn-submit">Execute Payout</button>
-          <button type="button" class="btn-cancel" onclick="closeWithdrawModal()">Cancel</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- DEPOSIT MODAL -->
-  <div class="modal-overlay" id="depositModal">
-    <div class="modal-card">
-      <h2>Deposit Capital</h2>
-      <p>Select funding method to add capital to your portfolio.</p>
-      <form onsubmit="submitDeposit(event)">
-        <div class="form-field">
-          <label>Payment Asset</label>
-          <select id="depositMethod" required>
-            <option value="USDT">USDT (TRC20)</option>
-            <option value="BTC">Bitcoin</option>
-            <option value="WIRE">Bank Wire Transfer</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label>Deposit Amount</label>
-          <input type="number" id="depositAmount" placeholder="0.00" step="0.01" min="50" required>
-        </div>
-        <div class="modal-buttons">
-          <button type="submit" class="btn-submit">Generate Deposit Info</button>
-          <button type="button" class="btn-cancel" onclick="closeDepositModal()">Cancel</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Supabase Script Integration -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
   <script>
-    const SUPABASE_URL = "https://xywwhnijjtipghhebnjk.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3hcNCJlDcno7_jcWRihO3g_rYZ6Eim4";
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    // NEW SUPABASE PROJECT CONNECTION
+
+    const SUPABASE_URL =
+      "https://ryetimgqbhjspsfqjyqw.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_el-mV4kJ4LYFwX0RszungQ_5ll-1gJ0";
+
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
 
     let allTransactions = [];
     let userCurrency = "USD";
 
+    // LOAD AUTHENTICATED USER AND PROFILE
+
     async function loadDashboard() {
-      const { data: { user }, error: authError } = await supabaseClient.auth.getUser();
 
-      if (authError || !user) {
-        window.location.href = "login.html";
-        return;
+      const message =
+        document.getElementById("activityMessage");
+
+      try {
+
+        const {
+          data: { user },
+          error: authError
+        } = await supabaseClient.auth.getUser();
+
+        if (authError || !user) {
+          window.location.href = "login.html";
+          return;
+        }
+
+        document.getElementById("userName").textContent =
+          user.user_metadata?.full_name ||
+          user.email?.split("@")[0] ||
+          "User";
+
+        const {
+          data: profile,
+          error: profileError
+        } = await supabaseClient
+          .from("profiles")
+          .select("balance,status,plan,currency")
+          .eq("id", user.id)
+          .single();
+
+        if (profileError || !profile) {
+
+          document.getElementById("balance").textContent =
+            "Unavailable";
+
+          document.getElementById("status").textContent =
+            "Unavailable";
+
+          document.getElementById("plan").textContent =
+            "Unavailable";
+
+          message.textContent =
+            "Unable to load your account profile.";
+
+          return;
+        }
+
+        userCurrency = profile.currency || "USD";
+
+        document.getElementById("balance").textContent =
+          formatMoney(profile.balance, userCurrency);
+
+        document.getElementById("status").textContent =
+          profile.status || "Active";
+
+        document.getElementById("plan").textContent =
+          profile.plan || "Standard";
+
+        document.getElementById("currency").textContent =
+          userCurrency;
+
+        await loadTransactions(user.id);
+
+      } catch (error) {
+
+        console.error("Dashboard error:", error);
+
+        message.textContent =
+          "A connection error occurred. Please refresh the page.";
+
       }
-
-      document.getElementById("userName").textContent =
-        user.user_metadata?.full_name || user.email?.split("@")[0] || "Investor";
-
-      const { data: profile, error: profileError } = await supabaseClient
-        .from("profiles")
-        .select("balance, status, plan, currency, is_admin")
-        .eq("id", user.id)
-        .single();
-
-      if (profileError || !profile) {
-        document.getElementById("balance").textContent = "Unavailable";
-        document.getElementById("status").textContent = "Unavailable";
-        document.getElementById("plan").textContent = "Unavailable";
-        document.getElementById("currency").textContent = "Unavailable";
-        document.getElementById("activityMessage").textContent = "Unable to synchronize profile ledger.";
-        return;
-      }
-
-      if (profile.is_admin === true) {
-        window.location.href = "login.html";
-        return;
-      }
-
-      userCurrency = profile.currency || "USD";
-      document.getElementById("balance").textContent = formatMoney(profile.balance, userCurrency);
-      document.getElementById("status").textContent = profile.status || "Active";
-      document.getElementById("plan").textContent = profile.plan || "Standard";
-      document.getElementById("currency").textContent = userCurrency;
-
-      await loadTransactions(user.id);
     }
+
+    // FORMAT CURRENCY
 
     function formatMoney(amount, currency) {
+
       const value = Number(amount);
-      if (!Number.isFinite(value)) return "Unavailable";
+
+      if (!Number.isFinite(value)) {
+        return "Unavailable";
+      }
+
       try {
-        return new Intl.NumberFormat("en-US", { style: "currency", currency: currency, minimumFractionDigits: 2 }).format(value);
+
+        return new Intl.NumberFormat("en-US", {
+          style: "currency",
+          currency: currency,
+          minimumFractionDigits: 2
+        }).format(value);
+
       } catch (error) {
+
         return value.toFixed(2) + " " + currency;
+
       }
     }
 
+    // LOAD USER TRANSACTIONS
+
     async function loadTransactions(userId) {
-      const { data, error } = await supabaseClient
+
+      const message =
+        document.getElementById("activityMessage");
+
+      const {
+        data,
+        error
+      } = await supabaseClient
         .from("transactions")
-        .select("created_at, transaction_type, description, amount")
+        .select("created_at,transaction_type,description,amount")
         .eq("client_id", userId)
         .order("created_at", { ascending: false })
         .limit(20);
 
-      const message = document.getElementById("activityMessage");
       if (error) {
-        message.textContent = "Unable to load ledger activity.";
+
+        console.error("Transaction error:", error);
+
+        message.textContent =
+          "Account activity is currently unavailable.";
+
         return;
       }
+
       if (!data || data.length === 0) {
-        message.textContent = "No ledger activity recorded.";
+
+        message.textContent =
+          "No account activity recorded.";
+
         return;
       }
 
       allTransactions = data;
+
       renderTableRows(allTransactions);
     }
 
-    function renderTableRows(data) {
-      const message = document.getElementById("activityMessage");
-      const table = document.getElementById("activityTable");
-      const rows = document.getElementById("activityRows");
+    // SAFELY DISPLAY TRANSACTION DATA
 
-      rows.innerHTML = "";
+    function renderTableRows(data) {
+
+      const message =
+        document.getElementById("activityMessage");
+
+      const table =
+        document.getElementById("activityTable");
+
+      const rows =
+        document.getElementById("activityRows");
+
+      rows.replaceChildren();
 
       if (data.length === 0) {
+
         message.style.display = "block";
         message.textContent = "No matching records found.";
+
         table.style.display = "none";
+
         return;
       }
 
-      table.style.display = "table";
-      message.style.display = "none";
+      data.forEach(transaction => {
 
-      data.forEach(function(transaction) {
         const row = document.createElement("tr");
+
         const date = new Date(transaction.created_at);
 
-        row.innerHTML = `
-          <td>${isNaN(date.getTime()) ? "Unknown date" : date.toLocaleString()}</td>
-          <td>${transaction.transaction_type || "Transaction"}</td>
-          <td>${transaction.description || "—"}</td>
-          <td>${formatMoney(transaction.amount, userCurrency)}</td>
-        `;
+        const values = [
+          isNaN(date.getTime())
+            ? "Unknown date"
+            : date.toLocaleString(),
+
+          transaction.transaction_type || "Transaction",
+
+          transaction.description || "—",
+
+          formatMoney(transaction.amount, userCurrency)
+        ];
+
+        values.forEach(value => {
+
+          const cell = document.createElement("td");
+
+          cell.textContent = String(value);
+
+          row.appendChild(cell);
+
+        });
+
         rows.appendChild(row);
+
       });
+
+      message.style.display = "none";
+      table.style.display = "table";
     }
 
+    // SEARCH TRANSACTIONS
+
     function filterTransactions() {
-      const query = document.getElementById("searchTransactions").value.toLowerCase();
+
+      const query =
+        document.getElementById("searchTransactions")
+        .value.toLowerCase();
+
       const filtered = allTransactions.filter(tx => {
-        const type = (tx.transaction_type || "").toLowerCase();
-        const desc = (tx.description || "").toLowerCase();
-        return type.includes(query) || desc.includes(query);
+
+        const type =
+          (tx.transaction_type || "").toLowerCase();
+
+        const description =
+          (tx.description || "").toLowerCase();
+
+        return (
+          type.includes(query) ||
+          description.includes(query)
+        );
+
       });
+
       renderTableRows(filtered);
     }
 
-    function openWithdrawModal() { document.getElementById("withdrawModal").style.display = "flex"; }
-    function closeWithdrawModal() { document.getElementById("withdrawModal").style.display = "none"; }
-    function openDepositModal() { document.getElementById("depositModal").style.display = "flex"; }
-    function closeDepositModal() { document.getElementById("depositModal").style.display = "none"; }
+    // DEMONSTRATION PAYMENT NOTICE
 
-    // Trigger Tawk.to Chat Widget open
+    function showDemoNotice() {
+
+      alert(
+        "This is a demonstration dashboard. " +
+        "Deposit and withdrawal processing has not been configured."
+      );
+
+    }
+
+    // LIVE CHAT
+
     function openLiveChat() {
-      if (typeof Tawk_API !== 'undefined' && Tawk_API.maximize) {
+
+      if (
+        typeof Tawk_API !== "undefined" &&
+        typeof Tawk_API.maximize === "function"
+      ) {
+
         Tawk_API.maximize();
+
       } else {
-        alert("Live chat is loading. Please try again in a moment.");
+
+        alert(
+          "Live chat is loading. Please try again shortly."
+        );
+
       }
     }
 
-    async function submitWithdrawal(event) {
-      event.preventDefault();
-      const crypto = document.getElementById("cryptoType").value;
-      const amount = document.getElementById("withdrawAmount").value;
-      alert(`Withdrawal payout request of ${amount} via ${crypto} submitted to terminal queue. Processing takes up to 24 hours.`);
-      closeWithdrawModal();
-    }
-
-    async function submitDeposit(event) {
-      event.preventDefault();
-      const method = document.getElementById("depositMethod").value;
-      const amount = document.getElementById("depositAmount").value;
-      alert(`Deposit order initiated for ${amount} via ${method}. Please check payment destination instructions.`);
-      closeDepositModal();
-    }
+    // LOGOUT
 
     async function logout() {
-      await supabaseClient.auth.signOut();
+
+      const {
+        error
+      } = await supabaseClient.auth.signOut();
+
+      if (error) {
+
+        alert("Unable to log out. Please try again.");
+
+        return;
+      }
+
       window.location.href = "login.html";
+
     }
 
+    // START DASHBOARD
+
     loadDashboard();
+
   </script>
 
-  <!--Start of Tawk.to Script-->
+  <!-- TAWK.TO SUPPORT CHAT -->
+
   <script type="text/javascript">
-  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-  (function(){
-  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-  s1.async=true;
-  s1.src='https://embed.tawk.to/6af48aec17dd863c404625e3/1k75jtb33';
-  s1.charset='UTF-8';
-  s1.setAttribute('crossorigin','*');
-  s0.parentNode.insertBefore(s1,s0);
-  })();
+
+    var Tawk_API = Tawk_API || {};
+    var Tawk_LoadStart = new Date();
+
+    (function() {
+
+      var s1 = document.createElement("script");
+      var s0 = document.getElementsByTagName("script")[0];
+
+      s1.async = true;
+
+      s1.src =
+        "https://embed.tawk.to/6af48aec17dd863c404625e3/1k75jtb33";
+
+      s1.charset = "UTF-8";
+
+      s1.setAttribute("crossorigin", "*");
+
+      s0.parentNode.insertBefore(s1, s0);
+
+    })();
+
   </script>
-  <!--End of Tawk.to Script-->
 
 </body>
 </html>
