@@ -24,8 +24,7 @@
     }
 
     .ticker-group { display: flex; gap: 25px; }
-    .ticker-item span { color: #2ecc71; font-weight: bold; margin-left: 4px; }
-    .ticker-item span.neg { color: #e74c3c; }
+    .ticker-item strong { color: #cbd5e1; margin-left: 4px; }
 
     .live-indicator {
       display: inline-flex;
@@ -174,44 +173,6 @@
     .btn-terminal-outline:hover {
       background: #D4AF37;
       color: #050d1a;
-    }
-
-    /* GRID METRICS */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      margin-bottom: 25px;
-    }
-
-    .metric-card {
-      background: #09182e;
-      border: 1px solid #1e3557;
-      border-radius: 12px;
-      padding: 20px;
-      transition: 0.2s;
-    }
-
-    .metric-card:hover { border-color: rgba(212, 175, 55, 0.3); }
-
-    .metric-card h3 {
-      color: #94a3b8;
-      font-size: 12px;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .metric-card .val {
-      font-size: 22px;
-      font-weight: bold;
-      color: #FFF;
-    }
-
-    .metric-card .sub {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-top: 6px;
     }
 
     /* INVESTMENT PLANS */
@@ -535,10 +496,10 @@
   <!-- MARKET HEADER -->
   <div class="terminal-ticker">
     <div class="ticker-group">
-      <span>BTC/USD: <strong>Market data unavailable</strong></span>
-      <span>ETH/USD: <strong>Market data unavailable</strong></span>
-      <span>S&amp;P 500: <strong>Market data unavailable</strong></span>
-      <span>GOLD: <strong>Market data unavailable</strong></span>
+      <div class="ticker-item">BTC/USD: <strong>Unavailable</strong></div>
+      <div class="ticker-item">ETH/USD: <strong>Unavailable</strong></div>
+      <div class="ticker-item">S&amp;P 500: <strong>Unavailable</strong></div>
+      <div class="ticker-item">GOLD: <strong>Unavailable</strong></div>
     </div>
 
     <div class="live-indicator">
@@ -600,17 +561,6 @@
         <button class="btn-terminal btn-terminal-outline" onclick="openWithdrawModal()">
           ⚡ Crypto Withdrawal
         </button>
-      </div>
-
-    </div>
-
-    <!-- ACCOUNT METRICS -->
-    <div class="metrics-grid">
-
-      <div class="metric-card">
-        <h3>Account Plan</h3>
-        <div class="val" id="plan">Loading...</div>
-        <div class="sub">Account information</div>
       </div>
 
     </div>
@@ -855,7 +805,6 @@
       }
 
       buttonEl.textContent = "Selected";
-      document.getElementById("plan").textContent = planLabel;
 
     }
 
@@ -892,7 +841,7 @@
           error: profileError
         } = await supabaseClient
           .from("profiles")
-          .select("full_name, status, plan, currency, is_admin")
+          .select("full_name, status, currency, is_admin")
           .eq("id", user.id)
           .maybeSingle();
 
@@ -901,7 +850,6 @@
           console.error("Profile loading error:", profileError);
 
           document.getElementById("status").textContent = "Pending";
-          document.getElementById("plan").textContent = "Not available";
 
         } else if (profile) {
 
@@ -918,13 +866,9 @@
           document.getElementById("status").textContent =
             profile.status || "Pending";
 
-          document.getElementById("plan").textContent =
-            profile.plan || "Standard";
-
         } else {
 
           document.getElementById("status").textContent = "Pending";
-          document.getElementById("plan").textContent = "Not assigned";
 
         }
 
@@ -936,7 +880,6 @@
         console.error("Dashboard error:", error);
 
         document.getElementById("status").textContent = "Pending";
-        document.getElementById("plan").textContent = "Unavailable";
 
         document.getElementById("activityMessage").textContent =
           "Unable to load account activity.";
