@@ -1,11 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Register | Global Trust Fund</title>
-
-  <style>
+  <title>Register | Global Trust Fund</title>  <style>
     * {
       box-sizing: border-box;
       margin: 0;
@@ -93,7 +90,11 @@
       opacity: 0.9;
     }
 
-    /* SUPPORT CHAT WIDGET BOX */
+    .register-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .support-box {
       background: #07111F;
       border: 1px solid #203246;
@@ -105,11 +106,13 @@
       align-items: center;
       gap: 15px;
     }
+
     .support-left {
       display: flex;
       align-items: center;
       gap: 12px;
     }
+
     .support-icon-wrap {
       width: 40px;
       height: 40px;
@@ -122,8 +125,18 @@
       color: #D4AF37;
       font-size: 18px;
     }
-    .support-info h3 { font-size: 14px; margin-bottom: 2px; color: #FFFFFF; }
-    .support-info p { color: #94a3b8; font-size: 12px; }
+
+    .support-info h3 {
+      font-size: 14px;
+      margin-bottom: 2px;
+      color: #FFFFFF;
+    }
+
+    .support-info p {
+      color: #94a3b8;
+      font-size: 12px;
+    }
+
     .btn-chat {
       background: transparent;
       color: #D4AF37;
@@ -139,7 +152,11 @@
       gap: 6px;
       transition: 0.2s;
     }
-    .btn-chat:hover { background: #D4AF37; color: #07111F; }
+
+    .btn-chat:hover {
+      background: #D4AF37;
+      color: #07111F;
+    }
 
     .login-link {
       text-align: center;
@@ -161,100 +178,103 @@
       text-decoration: none;
       font-size: 14px;
     }
-  </style>
-</head>
+  </style></head><body>  <div class="register-container"><div class="logo">Global Trust Fund</div>
 
-<body>
+<h1>Create Your Account</h1>
+<p class="subtitle">Register to access your account.</p>
 
-  <div class="register-container">
+<form id="registerForm">
 
-    <div class="logo">Global Trust Fund</div>
-
-    <h1>Create Your Account</h1>
-    <p class="subtitle">Register to access your account.</p>
-
-    <form onsubmit="registerUser(event)">
-
-      <div class="field">
-        <label for="name">Full Name</label>
-        <input
-          type="text"
-          id="name"
-          placeholder="Enter your full name"
-          required
-        >
-      </div>
-
-      <div class="field">
-        <label for="email">Email Address</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="Enter your email"
-          required
-        >
-      </div>
-
-      <div class="field">
-        <label for="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          placeholder="Create a password"
-          required
-        >
-      </div>
-
-      <div class="field">
-        <label for="confirmPassword">Confirm Password</label>
-        <input
-          type="password"
-          id="confirmPassword"
-          placeholder="Confirm your password"
-          required
-        >
-      </div>
-
-      <button class="register-button" type="submit">
-        Create Account
-      </button>
-
-    </form>
-
-    <!-- LIVE SUPPORT MESSAGE WIDGET -->
-    <div class="support-box">
-      <div class="support-left">
-        <div class="support-icon-wrap">💬</div>
-        <div class="support-info">
-          <h3>Need Assistance?</h3>
-          <p>Chat with our team 24/7</p>
-        </div>
-      </div>
-      <button class="btn-chat" onclick="openLiveChat()">
-        💬 Live Chat
-      </button>
-    </div>
-
-    <div class="login-link">
-      Already have an account?
-      <a href="login.html">Login</a>
-    </div>
-
-    <a class="back-home" href="index.html">← Back to Home</a>
-
+  <div class="field">
+    <label for="name">Full Name</label>
+    <input
+      type="text"
+      id="name"
+      placeholder="Enter your full name"
+      autocomplete="name"
+      required
+    >
   </div>
 
-  <!-- Supabase library -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <div class="field">
+    <label for="email">Email Address</label>
+    <input
+      type="email"
+      id="email"
+      placeholder="Enter your email"
+      autocomplete="email"
+      required
+    >
+  </div>
 
-  <script>
-    const SUPABASE_URL = "https://xywwhnijjtipghhebnjk.supabase.co";
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_3hcNCJlDcno7_jcWRihO3g_rYZ6Eim4";
+  <div class="field">
+    <label for="password">Password</label>
+    <input
+      type="password"
+      id="password"
+      placeholder="Create a password"
+      autocomplete="new-password"
+      minlength="6"
+      required
+    >
+  </div>
+
+  <div class="field">
+    <label for="confirmPassword">Confirm Password</label>
+    <input
+      type="password"
+      id="confirmPassword"
+      placeholder="Confirm your password"
+      autocomplete="new-password"
+      minlength="6"
+      required
+    >
+  </div>
+
+  <button class="register-button" id="registerButton" type="submit">
+    Create Account
+  </button>
+
+</form>
+
+<div class="support-box">
+  <div class="support-left">
+    <div class="support-icon-wrap">💬</div>
+
+    <div class="support-info">
+      <h3>Need Assistance?</h3>
+      <p>Chat with our team 24/7</p>
+    </div>
+  </div>
+
+  <button class="btn-chat" type="button" onclick="openLiveChat()">
+    💬 Live Chat
+  </button>
+</div>
+
+<div class="login-link">
+  Already have an account?
+  <a href="login.html">Login</a>
+</div>
+
+<a class="back-home" href="index.html">← Back to Home</a>
+
+  </div>  <!-- Supabase library -->  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  <script>
+    const SUPABASE_URL =
+      "https://ryetimgqbhjspsfqjyqw.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_el-mV4kJ4LYFwX0RszungQ_5ll-1gJ0";
 
     const supabaseClient = window.supabase.createClient(
       SUPABASE_URL,
       SUPABASE_PUBLISHABLE_KEY
     );
+
+    const registerForm = document.getElementById("registerForm");
+    const registerButton = document.getElementById("registerButton");
+
+    registerForm.addEventListener("submit", registerUser);
 
     async function registerUser(event) {
       event.preventDefault();
@@ -262,68 +282,91 @@
       const name = document.getElementById("name").value.trim();
       const email = document.getElementById("email").value.trim();
       const password = document.getElementById("password").value;
-      const confirmPassword = document.getElementById("confirmPassword").value;
+      const confirmPassword =
+        document.getElementById("confirmPassword").value;
 
       if (password !== confirmPassword) {
         alert("Passwords do not match.");
         return;
       }
 
-      const button = event.target.querySelector("button[type='submit']");
-
-      button.disabled = true;
-      button.textContent = "Creating Account...";
-
-      const { data, error } = await supabaseClient.auth.signUp({
-        email: email,
-        password: password,
-        options: {
-          data: {
-            full_name: name
-          },
-          emailRedirectTo: "https://globaltrustfundx.github.io/login.html"
-        }
-      });
-
-      if (error) {
-        alert(error.message);
-        button.disabled = false;
-        button.textContent = "Create Account";
+      if (password.length < 6) {
+        alert("Password must contain at least 6 characters.");
         return;
       }
 
-      if (data.user) {
-        alert(
-          "Account created successfully. Please check your email and confirm your account before logging in."
-        );
+      registerButton.disabled = true;
+      registerButton.textContent = "Creating Account...";
 
-        window.location.href = "login.html";
+      try {
+        const { data, error } = await supabaseClient.auth.signUp({
+          email: email,
+          password: password,
+
+          options: {
+            data: {
+              full_name: name
+            },
+
+            emailRedirectTo:
+              "https://globaltrustfund27.github.io/Global-trust-fund-/login.html"
+          }
+        });
+
+        if (error) {
+          throw error;
+        }
+
+        if (data.session) {
+          alert("Your account has been created successfully.");
+
+          window.location.href = "dashboard.html";
+          return;
+        }
+
+        if (data.user) {
+          alert(
+            "Registration successful! Please check your email and confirm your account before logging in."
+          );
+
+          window.location.href = "login.html";
+          return;
+        }
+
+        alert("Registration could not be completed. Please try again.");
+
+      } catch (error) {
+        alert(error.message || "Registration failed. Please try again.");
+
+        registerButton.disabled = false;
+        registerButton.textContent = "Create Account";
       }
     }
 
-    // Trigger Tawk.to Chat Widget open
     function openLiveChat() {
-      if (typeof Tawk_API !== 'undefined' && Tawk_API.maximize) {
+      if (
+        typeof Tawk_API !== "undefined" &&
+        typeof Tawk_API.maximize === "function"
+      ) {
         Tawk_API.maximize();
       } else {
         alert("Live chat is loading. Please try again in a moment.");
       }
     }
-  </script>
+  </script>  <!-- Tawk.to Live Chat -->  <script type="text/javascript">
+    var Tawk_API = Tawk_API || {};
+    var Tawk_LoadStart = new Date();
 
-  <!--Start of Tawk.to Script-->
-  <script type="text/javascript">
-  var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-  (function(){
-  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-  s1.async=true;
-  s1.src='https://embed.tawk.to/6af48aec17dd863c404625e3/1k75jtb33';
-  s1.charset='UTF-8';
-  s1.setAttribute('crossorigin','*');
-  s0.parentNode.insertBefore(s1,s0);
-  })();
-  </script>
-  <!--End of Tawk.to Script-->
+    (function() {
+      var s1 = document.createElement("script");
+      var s0 = document.getElementsByTagName("script")[0];
 
-</body>
+      s1.async = true;
+      s1.src = "https://embed.tawk.to/6af48aec17dd863c404625e3/1k75jtb33";
+      s1.charset = "UTF-8";
+      s1.setAttribute("crossorigin", "*");
+
+      s0.parentNode.insertBefore(s1, s0);
+    })();
+  </script></body>
 </html>
