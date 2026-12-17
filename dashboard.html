@@ -146,13 +146,6 @@
 
     .portfolio-meta strong { color: #ffffff; }
 
-    .balance-note {
-      color: #94a3b8;
-      font-size: 11px;
-      margin-top: 10px;
-      line-height: 1.5;
-    }
-
     .terminal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
     .btn-terminal {
@@ -186,7 +179,7 @@
     /* GRID METRICS */
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: 1fr;
       gap: 18px;
       margin-bottom: 25px;
     }
@@ -219,6 +212,95 @@
       font-size: 12px;
       color: #94a3b8;
       margin-top: 6px;
+    }
+
+    /* INVESTMENT PLANS */
+    .plans-section {
+      background: #09182e;
+      border: 1px solid #1e3557;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 25px;
+    }
+
+    .plans-section h2 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .plans-subtitle {
+      color: #94a3b8;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .plan-card {
+      background: #050d1a;
+      border: 1px solid #1e3557;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: 0.2s;
+    }
+
+    .plan-card:hover {
+      border-color: #D4AF37;
+      transform: translateY(-2px);
+    }
+
+    .plan-card.selected {
+      border-color: #D4AF37;
+      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.4);
+    }
+
+    .plan-tier {
+      color: #D4AF37;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
+    .plan-range {
+      font-size: 24px;
+      font-weight: bold;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .plan-desc {
+      color: #94a3b8;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .btn-plan {
+      width: 100%;
+      background: transparent;
+      color: #D4AF37;
+      border: 1px solid #D4AF37;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-plan:hover,
+    .plan-card.selected .btn-plan {
+      background: #D4AF37;
+      color: #050d1a;
     }
 
     /* SUPPORT CHAT */
@@ -436,11 +518,10 @@
     }
 
     @media (max-width: 900px) {
-      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .plans-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 550px) {
-      .metrics-grid { grid-template-columns: 1fr; }
       .portfolio-balance { font-size: 32px; }
       header { padding: 14px 15px; }
       .logo { font-size: 17px; }
@@ -456,7 +537,7 @@
     <div class="ticker-group">
       <span>BTC/USD: <strong>Market data unavailable</strong></span>
       <span>ETH/USD: <strong>Market data unavailable</strong></span>
-      <span>S&P 500: <strong>Market data unavailable</strong></span>
+      <span>S&amp;P 500: <strong>Market data unavailable</strong></span>
       <span>GOLD: <strong>Market data unavailable</strong></span>
     </div>
 
@@ -494,25 +575,20 @@
     <div class="portfolio-terminal">
 
       <div>
-        <div class="portfolio-label">Shared Account Reference</div>
+        <div class="portfolio-label">Account Balance</div>
 
         <div class="portfolio-balance" id="balance">$37,150.00</div>
 
         <div class="portfolio-meta">
           <span>
             Status:
-            <strong id="status" style="color:#2ecc71;">Loading...</strong>
+            <strong id="status" style="color:#2ecc71;">Pending</strong>
           </span>
 
           <span>
             Currency:
             <strong id="currency">USD</strong>
           </span>
-        </div>
-
-        <div class="balance-note">
-          Reference figure only. It does not represent deposited funds
-          or money available for withdrawal.
         </div>
       </div>
 
@@ -537,25 +613,50 @@
         <div class="sub">Account information</div>
       </div>
 
-      <div class="metric-card">
-        <h3>Yield Information</h3>
-        <div class="val">Not configured</div>
-        <div class="sub">No verified rate available</div>
-      </div>
-
-      <div class="metric-card">
-        <h3>Dividend Records</h3>
-        <div class="val">No records</div>
-        <div class="sub">No verified dividend records available</div>
-      </div>
-
-      <div class="metric-card">
-        <h3>Account Security</h3>
-        <div class="val" style="color:#2ecc71;">Supabase</div>
-        <div class="sub">Authentication service</div>
-      </div>
-
     </div>
+
+    <!-- INVESTMENT PLANS -->
+    <section class="plans-section" aria-label="Investment Plans">
+      <h2>Investment Plans</h2>
+      <p class="plans-subtitle">Available allocation tiers by range.</p>
+
+      <div class="plans-grid">
+
+        <div class="plan-card" data-plan="Plan 1 ($100 - $1,000)">
+          <div>
+            <div class="plan-tier">Starter Plan</div>
+            <div class="plan-range">$100 – $1,000</div>
+            <p class="plan-desc">Minimum $100 up to $1,000 allocation range.</p>
+          </div>
+          <button type="button" class="btn-plan" onclick="selectPlan('Plan 1 ($100 - $1,000)', this)">
+            Select Plan
+          </button>
+        </div>
+
+        <div class="plan-card" data-plan="Plan 2 ($500 - $5,000)">
+          <div>
+            <div class="plan-tier">Growth Plan</div>
+            <div class="plan-range">$500 – $5,000</div>
+            <p class="plan-desc">Minimum $500 up to $5,000 allocation range.</p>
+          </div>
+          <button type="button" class="btn-plan" onclick="selectPlan('Plan 2 ($500 - $5,000)', this)">
+            Select Plan
+          </button>
+        </div>
+
+        <div class="plan-card" data-plan="Plan 3 ($1,000 - $10,000)">
+          <div>
+            <div class="plan-tier">Executive Plan</div>
+            <div class="plan-range">$1,000 – $10,000</div>
+            <p class="plan-desc">Minimum $1,000 up to $10,000 allocation range.</p>
+          </div>
+          <button type="button" class="btn-plan" onclick="selectPlan('Plan 3 ($1,000 - $10,000)', this)">
+            Select Plan
+          </button>
+        </div>
+
+      </div>
+    </section>
 
     <!-- SUPPORT -->
     <div class="support-box">
@@ -739,6 +840,25 @@
     let allTransactions = [];
     let userCurrency = "USD";
 
+    // SELECT INVESTMENT PLAN
+    function selectPlan(planLabel, buttonEl) {
+
+      document.querySelectorAll(".plan-card").forEach(function(card) {
+        card.classList.remove("selected");
+        const btn = card.querySelector(".btn-plan");
+        if (btn) btn.textContent = "Select Plan";
+      });
+
+      const card = buttonEl.closest(".plan-card");
+      if (card) {
+        card.classList.add("selected");
+      }
+
+      buttonEl.textContent = "Selected";
+      document.getElementById("plan").textContent = planLabel;
+
+    }
+
     // LOAD USER AND DASHBOARD
     async function loadDashboard() {
 
@@ -780,7 +900,7 @@
 
           console.error("Profile loading error:", profileError);
 
-          document.getElementById("status").textContent = "Unavailable";
+          document.getElementById("status").textContent = "Pending";
           document.getElementById("plan").textContent = "Not available";
 
         } else if (profile) {
@@ -796,14 +916,14 @@
           }
 
           document.getElementById("status").textContent =
-            profile.status || "Active";
+            profile.status || "Pending";
 
           document.getElementById("plan").textContent =
             profile.plan || "Standard";
 
         } else {
 
-          document.getElementById("status").textContent = "Profile pending";
+          document.getElementById("status").textContent = "Pending";
           document.getElementById("plan").textContent = "Not assigned";
 
         }
@@ -815,7 +935,7 @@
 
         console.error("Dashboard error:", error);
 
-        document.getElementById("status").textContent = "Unavailable";
+        document.getElementById("status").textContent = "Pending";
         document.getElementById("plan").textContent = "Unavailable";
 
         document.getElementById("activityMessage").textContent =
